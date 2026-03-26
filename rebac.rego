@@ -47,18 +47,16 @@ scoped_users_obj := result {
 default allow := false
 
 allow {
-	rbac.allow with rbac.user_roles as rebac_roles
+	rbac.allow with data.users as scoped_users_obj
 		with data.roles_resource as input.resource.type
 }
 
 grants[grant] {
-	rbac.grants[grant] with rbac.user_roles as rebac_roles
-	  with data.roles_resource as input.resource.type
+	rbac.grants[grant] with data.users as scoped_users_obj with data.roles_resource as input.resource.type
 }
 
 allowing_roles[role_key] {
-	rbac.allowing_roles[role_key] with rbac.user_roles as rebac_roles
-	  with data.roles_resource as input.resource.type
+	rbac.allowing_roles[role_key] with data.users as scoped_users_obj with data.roles_resource as input.resource.type
 }
 
 object_keys(obj) := result {
@@ -68,10 +66,6 @@ object_keys(obj) := result {
 default activated := false
 
 activated {
-  use_factdb
-	some key, value in input.context.data.relationships
-	true
-} else {
 	some key, value in data.relationships
 	true
 }
